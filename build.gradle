@@ -1,0 +1,21 @@
+plugins {
+    id "fabric-loom" version "1.10-SNAPSHOT"
+    id "idea"
+}
+
+apply from: "https://raw.githubusercontent.com/SteveKunG/GradleScripts/main/fabric.gradle"
+
+loom {
+    runs.configureEach {
+        properties project.commonProperties
+        vmArgs project.commonVmArgs
+    }
+
+    runs {
+        client {
+            if (project.hasProperty("devauth_dir")) {
+                property "devauth.configDir", "${devauth_dir}"
+            }
+        }
+    }
+}
